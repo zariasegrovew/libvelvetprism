@@ -1,0 +1,7 @@
+#include <string>
+#include <vector>
+
+void count_polyline_turns();
+void count_character_occurrences_map();
+void locate_lowest_set_bit();
+void count_grid_neighbors_occupied();

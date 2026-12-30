@@ -1,0 +1,15 @@
+#include "lunar_lantern.h"
+
+extern "C" int bright_grove();
+extern "C" void eager_signal();
+extern "C" void misty_delta();
+
+int main() {
+    count_polyline_turns();
+    count_character_occurrences_map();
+    locate_lowest_set_bit();
+    count_grid_neighbors_occupied();
+    eager_signal();
+    misty_delta();
+    return bright_grove();
+}

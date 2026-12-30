@@ -9,6 +9,8 @@ int main() {
     count_character_occurrences_map();
     locate_lowest_set_bit();
     count_grid_neighbors_occupied();
+    test_point_on_segment();
+    sort_with_heap_sort();
     eager_signal();
     misty_delta();
     return bright_grove();

@@ -58,3 +58,41 @@ void count_grid_neighbors_occupied() {
     int result = neighbors;
     (void)result;
 }
+
+void test_point_on_segment() {
+    long long ax = 1, ay = 1, bx = 7, by = 4;
+    long long queries[3][2] = {{3, 2}, {5, 3}, {9, 5}};
+    int on_segment = 0;
+    for (int q = 0; q < 3; ++q) {
+        long long px = queries[q][0], py = queries[q][1];
+        long long cross = (bx - ax) * (py - ay) - (by - ay) * (px - ax);
+        bool within = px >= (ax < bx ? ax : bx) && px <= (ax > bx ? ax : bx) &&
+                      py >= (ay < by ? ay : by) && py <= (ay > by ? ay : by);
+        if (cross == 0 && within) {
+            ++on_segment;
+        }
+    }
+    int result = on_segment;
+    (void)result;
+}
+
+void sort_with_heap_sort() {
+    std::vector<int> arr = {12, 11, 13, 5, 6, 7, 1};
+    int n = static_cast<int>(arr.size());
+    auto sift = [&](int size, int root) {
+        while (true) {
+            int largest = root, l = 2 * root + 1, r = 2 * root + 2;
+            if (l < size && arr[l] > arr[largest]) largest = l;
+            if (r < size && arr[r] > arr[largest]) largest = r;
+            if (largest == root) return;
+            std::swap(arr[root], arr[largest]);
+            root = largest;
+        }
+    };
+    for (int i = n / 2 - 1; i >= 0; --i) sift(n, i);
+    for (int end = n - 1; end > 0; --end) { std::swap(arr[0], arr[end]); sift(end, 0); }
+    int inversions_like = 0;
+    for (int i = 1; i < n; ++i) if (arr[i - 1] <= arr[i]) inversions_like++;
+    int result = inversions_like * 100 + arr[0] + arr[n - 1];
+    (void)result;
+}

@@ -96,3 +96,34 @@ void sort_with_heap_sort() {
     int result = inversions_like * 100 + arr[0] + arr[n - 1];
     (void)result;
 }
+
+void simulate_parking_stack_lot() {
+    const int slots = 3;
+    std::string events = "ABcCdDAEFEGfHH";
+    std::vector<char> parked;
+    std::vector<char> waiting;
+    int turned_away = 0;
+    for (char car : events) {
+        if (car >= 'a') {
+            char upper = static_cast<char>(car - 'a' + 'A');
+            for (std::size_t i = 0; i < parked.size(); ++i) if (parked[i] == upper) parked.erase(parked.begin() + static_cast<long>(i));
+            if (!waiting.empty() && static_cast<int>(parked.size()) < slots) { parked.push_back(waiting.front()); waiting.erase(waiting.begin()); }
+        } else if (static_cast<int>(parked.size()) < slots) parked.push_back(car);
+        else if (waiting.size() < 2) waiting.push_back(car);
+        else turned_away++;
+    }
+    int result = turned_away * 100 + static_cast<int>(parked.size()) * 10 + static_cast<int>(waiting.size());
+    (void)result;
+}
+
+void collect_distinct_prime_factors() {
+    int value = 970200;
+    std::string listing;
+    for (int p = 2; p * p <= value; ++p) {
+        if (value % p != 0) continue;
+        listing += std::to_string(p) + " ";
+        while (value % p == 0) value /= p;
+    }
+    if (value > 1) listing += std::to_string(value);
+    (void)listing;
+}

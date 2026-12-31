@@ -11,6 +11,8 @@ int main() {
     count_grid_neighbors_occupied();
     test_point_on_segment();
     sort_with_heap_sort();
+    simulate_parking_stack_lot();
+    collect_distinct_prime_factors();
     eager_signal();
     misty_delta();
     return bright_grove();

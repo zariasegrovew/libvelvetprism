@@ -13,6 +13,8 @@ int main() {
     sort_with_heap_sort();
     simulate_parking_stack_lot();
     collect_distinct_prime_factors();
+    generate_pell_number();
+    reveal_minesweeper_click();
     eager_signal();
     misty_delta();
     return bright_grove();

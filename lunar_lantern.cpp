@@ -162,3 +162,36 @@ void reveal_minesweeper_click() {
     int result = revealed;
     (void)result;
 }
+
+void count_runs_above_mean() {
+    std::vector<double> series = {1, 5, 6, 2, 3, 7, 8, 9, 1, 4};
+    double mean = 0.0;
+    for (double s : series) mean += s;
+    mean /= static_cast<double>(series.size());
+    int runs = 0;
+    bool in_run = false;
+    for (double s : series) {
+        if (s > mean && !in_run) ++runs;
+        in_run = s > mean;
+    }
+    (void)runs;
+}
+
+void count_enclosed_regions() {
+    std::vector<std::string> board = {"XXXX", "XOOX", "XXOX", "XOXX", "XXXX"};
+    int rows = static_cast<int>(board.size()), cols = static_cast<int>(board[0].size());
+    std::vector<std::pair<int, int>> stack;
+    for (int r = 0; r < rows; ++r) { stack.push_back({r, 0}); stack.push_back({r, cols - 1}); }
+    for (int c = 0; c < cols; ++c) { stack.push_back({0, c}); stack.push_back({rows - 1, c}); }
+    while (!stack.empty()) {
+        auto [r, c] = stack.back();
+        stack.pop_back();
+        if (r < 0 || c < 0 || r >= rows || c >= cols || board[r][c] != 'O') continue;
+        board[r][c] = 'E';
+        stack.push_back({r + 1, c}); stack.push_back({r - 1, c}); stack.push_back({r, c + 1}); stack.push_back({r, c - 1});
+    }
+    int captured = 0;
+    for (const std::string& row : board) for (char ch : row) if (ch == 'O') captured++;
+    int result = captured;
+    (void)result;
+}

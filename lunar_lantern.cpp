@@ -140,29 +140,6 @@ void generate_pell_number() {
     (void)odd_index;
 }
 
-void reveal_minesweeper_click() {
-    std::vector<std::string> board = {"EEEEE", "EEMEE", "EEEEE", "MEEEE", "EEEEE"};
-    int rows = 5, cols = 5, revealed = 0;
-    std::vector<std::pair<int, int>> stack = {{0, 0}};
-    while (!stack.empty()) {
-        auto [r, c] = stack.back();
-        stack.pop_back();
-        if (r < 0 || c < 0 || r >= rows || c >= cols || board[r][c] != 'E') continue;
-        int mines = 0;
-        for (int dr = -1; dr <= 1; ++dr)
-            for (int dc = -1; dc <= 1; ++dc) {
-                int nr = r + dr, nc = c + dc;
-                if (nr >= 0 && nc >= 0 && nr < rows && nc < cols && board[nr][nc] == 'M') mines++;
-            }
-        board[r][c] = static_cast<char>('0' + mines);
-        revealed++;
-        if (mines == 0)
-            for (int dr = -1; dr <= 1; ++dr) for (int dc = -1; dc <= 1; ++dc) stack.push_back({r + dr, c + dc});
-    }
-    int result = revealed;
-    (void)result;
-}
-
 void count_runs_above_mean() {
     std::vector<double> series = {1, 5, 6, 2, 3, 7, 8, 9, 1, 4};
     double mean = 0.0;

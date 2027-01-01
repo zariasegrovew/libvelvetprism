@@ -10,6 +10,5 @@ void sort_with_heap_sort();
 void simulate_parking_stack_lot();
 void collect_distinct_prime_factors();
 void generate_pell_number();
-void reveal_minesweeper_click();
 void count_runs_above_mean();
 void count_enclosed_regions();

@@ -14,7 +14,6 @@ int main() {
     simulate_parking_stack_lot();
     collect_distinct_prime_factors();
     generate_pell_number();
-    reveal_minesweeper_click();
     count_runs_above_mean();
     count_enclosed_regions();
     eager_signal();
